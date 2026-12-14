@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ของหายได้คืน</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ของหายได้คืน">
+  <meta name="application-name" content="ของหายได้คืน">
+  <meta name="theme-color" content="#1d7df2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d7df2'/%3E%3Ccircle cx='46' cy='46' r='26' fill='%233b82f6' stroke='%23ffffff' stroke-width='7'/%3E%3Crect x='34' y='36' width='24' height='20' rx='4' fill='%23fbbf24'/%3E%3Cline x1='66' y1='66' x2='82' y2='82' stroke='%23ffffff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d7df2'/%3E%3Ccircle cx='46' cy='46' r='26' fill='%233b82f6' stroke='%23ffffff' stroke-width='7'/%3E%3Crect x='34' y='36' width='24' height='20' rx='4' fill='%23fbbf24'/%3E%3Cline x1='66' y1='66' x2='82' y2='82' stroke='%23ffffff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #dff1ff 0%, #f4f9ff 45%, #ffffff 100%);
+      --blue-main: #1d7df2;
+      --blue-dark: #0f5ec2;
+      --green-main: #16a34a;
+      --green-dark: #15803d;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Prompt', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: #e9eff6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      position: relative;
+      padding-bottom: 82px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2589ff, #135ec9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 6px 14px rgba(29, 125, 242, 0.28);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .back-btn {
+      border: none;
+      background: #fff;
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .search-box {
+      margin: 8px 16px 12px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 14px;
+      border: 1px solid #d7e5f8;
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(29, 125, 242, 0.06);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-sub);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 16px 16px;
+    }
+
+    .btn-lost, .btn-found {
+      border: none;
+      border-radius: 16px;
+      padding: 16px 12px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-lost:active, .btn-found:active {
+      transform: scale(0.97);
+    }
+
+    .btn-lost {
+      background: linear-gradient(180deg, #2b8cff, #1565d8);
+      box-shadow: 0 8px 16px rgba(21, 101, 216, 0.25);
+    }
+
+    .btn-found {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      box-shadow: 0 8px 16px rgba(21, 128, 61, 0.25);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--blue-main);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 12px;
+      overflow-x: auto;
+    }
+
+    .chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--blue-main);
+      border-color: var(--blue-main);
+      color: #fff;
+    }
+
+    .item-card {
+      background: #fff;
+      margin: 0 16px 12px;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      border: 1px solid #f1f5f9;
+    }
+
+    .item-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-found {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-lost {
+      background: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    .badge-returned {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .form-wrap {
+      padding: 0 16px 16px;
+    }
+
+    .upload-box {
+      border: 2px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .upload-box img {
+      max-width: 100%;
+      max-height: 170px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .req {
+      color: #dc2626;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .detail-wrap {
+      padding: 0 16px 16px;
+    }
+
+    .detail-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #f1f5f9;
+      margin-bottom: 12px;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 6px 0 10px;
+    }
+
+    .detail-row {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .btn-contact {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--blue-main);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn-return {
+      width: 100%;
+      border: 1.5px solid var(--green-main);
+      border-radius: 12px;
+      padding: 11px;
+      background: #f0fdf4;
+      color: var(--green-dark);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--blue-main);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-sub);
+      padding: 28px 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- หน้าแรก (HOME) -->
+    <div id="view-home">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-logo">🔍</div>
+          <div>
+
